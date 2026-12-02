@@ -13,6 +13,7 @@
 .kat-body { padding: 14px 14px 16px; display: flex; flex-direction: column; flex: 1; }
 .kat-num { margin: 0 0 6px; font-size: 11px; letter-spacing: 1.2px; opacity: 0.55; }
 .kat-name { margin: 0 0 6px; font-size: 15px; line-height: 1.25; font-weight: 700; text-transform: uppercase; }
+.kat-desc { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--ink); }
 .kat-what { margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .kat-what b { color: var(--ink); }
 .kat-price { margin: auto 0 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
@@ -51,6 +52,7 @@
   .kat-num { display: none; }
   .kat-name { font-size: 14px; margin-bottom: 4px; }
   .kat-what { margin-bottom: 8px; }
+  .kat-desc { font-size: 12px; margin-bottom: 6px; }
   .kat-price { margin: 0 0 10px; padding-top: 8px; }
   .kat-price b { font-size: 17px; }
   .kat-card .btn, .kat-soon { min-height: 36px; padding: 8px 10px; font-size: 10.5px; }
