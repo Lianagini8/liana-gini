@@ -61,3 +61,30 @@
   .kat-steps { flex-direction: column; gap: 8px; }
   .kat-cta .wrap { padding: 26px 22px; margin: 0 var(--gutter); max-width: none; width: auto; }
 }
+
+/* 03.12: вариант B — витрина строками (выбор Кристины) */
+.kat-rows { display: flex; flex-direction: column; gap: 14px; }
+.kat-row { display: grid; grid-template-columns: 320px minmax(0,1fr) 250px; background: #fff; border: 1px solid var(--rule); }
+.kat-row-img { background: var(--paper); aspect-ratio: 4/3; overflow: hidden; }
+.kat-row-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kat-row-txt { padding: 22px 30px; }
+.kat-row-txt .kat-name { font-size: 20px; margin-bottom: 10px; }
+.kat-row-txt .kat-desc { font-size: 14px; line-height: 1.55; max-width: 560px; margin: 0 0 12px; }
+.kat-row-txt .kat-what { font-size: 12px; margin: 0; }
+.kat-row-buy { padding: 22px 24px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.kat-row-buy .kat-price { margin: 0; padding: 0; border: 0; }
+.kat-row-buy .btn { align-self: stretch; text-align: center; justify-content: center; font-size: 12px; white-space: nowrap; }
+.kat-row-soon { grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 18px 24px; background: var(--paper); border-style: dashed; }
+.kat-soon-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
+.kat-soon-names { margin: 0; font-size: 15px; font-weight: 700; text-transform: uppercase; }
+.kat-soon-price { margin: 0; font-size: 12px; color: var(--muted); }
+@media (max-width: 900px) {
+  .kat-row { grid-template-columns: 1fr; }
+  .kat-row-img { aspect-ratio: 16/10; }
+  .kat-row-txt { padding: 16px 16px 4px; }
+  .kat-row-txt .kat-name { font-size: 17px; }
+  .kat-row-txt .kat-desc { font-size: 13px; }
+  .kat-row-buy { border-left: 0; padding: 12px 16px 18px; flex-direction: row; align-items: center; justify-content: space-between; }
+  .kat-row-buy .btn { align-self: auto; }
+  .kat-row-soon { grid-template-columns: 1fr; gap: 6px; padding: 16px; }
+}
