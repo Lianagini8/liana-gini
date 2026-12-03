@@ -88,3 +88,9 @@
   .kat-row-buy .btn { align-self: auto; }
   .kat-row-soon { grid-template-columns: 1fr; gap: 6px; padding: 16px; }
 }
+
+/* 03.12: Лиана — «Скоро в продаже» двумя отдельными блоками */
+.kat-soon-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.kat-soon-box { background: var(--paper); border: 1px dashed rgba(24,23,21,0.2); padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; }
+.kat-soon-box p { margin: 0; }
+@media (max-width: 600px) { .kat-soon-pair { grid-template-columns: 1fr; gap: 10px; } .kat-soon-box { padding: 16px; } }
