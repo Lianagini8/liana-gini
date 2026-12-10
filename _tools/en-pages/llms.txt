@@ -1,6 +1,6 @@
 # Liana Gini: clothing production in China for fashion brands
 
-> Liana Gini is a buyer with her own production team in Guangzhou, China. The team develops and manufactures clothing, footwear and accessories for fashion brands, from idea and reference sample to quality control of the finished order.
+> Liana Gini is a garment sourcing specialist with her own production team in Guangzhou, China. The team develops and manufactures clothing, footwear and accessories for fashion brands, from idea and reference sample to quality control of the finished order.
 
 Site: https://lianagini.com/
 
@@ -12,12 +12,27 @@ Site: https://lianagini.com/
 - Categories: women's lingerie, womenswear, childrenswear, activewear and yoga wear, swimwear made to order, ready-made collections under the brand's label, fabrics and trims.
 - Ready-made styles under your label: orders from 50 pieces, 5–10% commission.
 - Agency services: from $610 a month.
-- Consultation with Liana Gini: 30–60 minutes, 15,000 RUB (≈ $185), paid in advance.
+- Consultation with Liana Gini: 30–60 minutes, $185, paid in advance.
 - Ships to the United Kingdom and Australia.
 
 ## Pages
 - [Clothing manufacturing in China](https://lianagini.com/): the team in Guangzhou, how production runs from brief to shipment, case studies, consultation.
 - [Ready-made collection catalogues](https://lianagini.com/catalogues/): styles from private showrooms in Guangzhou that brands can release under their own label.
+- [China sourcing services](https://lianagini.com/china-sourcing-services/): sourcing and production management for clothing brands.
+- [Private label clothing](https://lianagini.com/private-label-clothing/): ready-made styles under your own label.
+- [Lingerie manufacturing in China](https://lianagini.com/lingerie-manufacturer/): women’s lingerie, 38-SKU case study.
+- [Activewear manufacturing in China](https://lianagini.com/activewear-manufacturer/): activewear and yoga wear.
+- [Swimwear manufacturing in China](https://lianagini.com/swimwear-manufacturer/): swimwear made to order.
+- [Custom clothing labels](https://lianagini.com/custom-clothing-labels/): branded labels, tags and trims.
+- [Wholesale clothing and Guangzhou markets](https://lianagini.com/wholesale-clothing-china/): how the wholesale markets differ from factory production.
+- [Tech pack](https://lianagini.com/tech-pack/): what a factory needs to sew your design.
+- [Tech pack examples](https://lianagini.com/tech-pack-examples/): what to include by garment type.
+- [How to start a clothing brand](https://lianagini.com/how-to-start-a-clothing-brand/): steps from idea to first order.
+- [Design your own clothing line](https://lianagini.com/design-your-own-clothing-line/): from sketch to sample.
+- [Factory vetting](https://lianagini.com/factory-vetting/): checking a factory before paying for bulk production.
+- [Clothing production in China for UK brands](https://lianagini.com/uk/): shipping, VAT and consultation for the UK.
+- [Clothing production in China for Australian brands](https://lianagini.com/australia/): shipping, GST and consultation for Australia.
+- [About Liana Gini](https://lianagini.com/about/): background, team in Guangzhou, case studies.
 
 ## Links
 - YouTube: https://youtube.com/@lianagini_17

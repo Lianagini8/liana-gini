@@ -433,13 +433,70 @@ RU_PAGES_EN = {
 }
 
 
+# 11.12: 15 английских SEO-страниц открыты для поиска (Кристина «выложи все англ страницы»):
+# на .com вместо русских меню «Услуги»/«Материалы» ставим такие же меню со ссылками на них.
+EN_SERV = [
+    ('/china-sourcing-services/', 'China sourcing services'),
+    ('/private-label-clothing/', 'Private label clothing'),
+    ('/lingerie-manufacturer/', 'Lingerie'),
+    ('/activewear-manufacturer/', 'Activewear and yoga wear'),
+    ('/swimwear-manufacturer/', 'Swimwear'),
+    ('/custom-clothing-labels/', 'Custom clothing labels'),
+    ('/wholesale-clothing-china/', 'Wholesale and Guangzhou markets'),
+    ('/uk/', 'For UK brands'),
+    ('/australia/', 'For Australian brands'),
+    ('/about/', 'About Liana Gini'),
+]
+EN_GUIDES = [
+    ('/how-to-start-a-clothing-brand/', 'How to start a clothing brand'),
+    ('/design-your-own-clothing-line/', 'Design your own clothing line'),
+    ('/tech-pack/', 'Tech pack'),
+    ('/tech-pack-examples/', 'Tech pack examples'),
+    ('/factory-vetting/', 'Factory vetting'),
+]
+
+
+def en_menu_block(block):
+    """Русское меню посадочных → то же меню со ссылками на английские страницы."""
+    lines = block.split('\n')
+    idx = [i for i, l in enumerate(lines) if re.search(r'<a href="/[a-z-]+/"', l)]
+    tpl = lines[idx[0]]
+
+    def mk(href, label):
+        l = re.sub(r'href="/[^"]+/"', 'href="%s"' % href, tpl)
+        if '<span>' in l:
+            return re.sub(r'<span>.*?</span>', '<span>%s</span>' % label, l, count=1)
+        return re.sub(r'>[^<]*</a>', '>%s</a>' % label, l)
+
+    serv, mat = idx[:9], idx[9:]
+    assert len(serv) == 9 and len(mat) == 6, (len(serv), len(mat))
+    out = lines[:serv[0]] + [mk(h, x) for h, x in EN_SERV] + lines[serv[-1] + 1:mat[0]] + [mk(h, x) for h, x in EN_GUIDES]
+    if mat[3] - mat[2] > 1:      # компьютер: вторая колонка «Статьи» убирается
+        out += lines[mat[5] + 1:]
+    else:                        # телефон: один список
+        out += lines[mat[5] + 1:]
+    s = '\n'.join(out)
+    s = re.sub(r'[ \t]*<!-- /?ru-pages:[a-z-]+ -->\n?', '', s)
+    for a, b in [('>Услуги <span', '>Services <span'), ('>Направления</div>', '>Services</div>'),
+                 ('>Материалы <span', '>Guides <span'), ('>Материалы</div>', '>Guides</div>'),
+                 ('Подробно о&nbsp;каждом направлении', 'Each service in&nbsp;detail'),
+                 ('Услуги · 7', 'Services · %d' % len(EN_SERV)), ('Материалы и&nbsp;статьи · 6', 'Guides · %d' % len(EN_GUIDES))]:
+        s = s.replace(a, b)
+    if re.search('[А-Яа-яЁё]', s):
+        issues.append(('menu', 'en-pages', 'в меню осталась кириллица'))
+    return s
+
+
+EN_MENU_KEYS = ('nav-desktop', 'services-mobile')
+
+
 def drop_ru_pages(s, name):
     """Посадочные страницы есть только на .ru: в английской сборке ссылок на них быть не должно."""
     # 27.11: страница каталогов есть и на .com, там она /catalogues/
     s = s.replace('href="/katalogi/"', 'href="/catalogues/"')
     for key in RU_PAGES_BLOCKS.get(name, []):
         pat = r'[ \t]*<!-- ru-pages:%s -->.*?<!-- /ru-pages:%s -->\n' % (re.escape(key), re.escape(key))
-        s, n = re.subn(pat, lambda m: RU_PAGES_EN.get(key, ''), s, flags=re.S)
+        s, n = re.subn(pat, lambda m: en_menu_block(m.group(0)) if key in EN_MENU_KEYS else RU_PAGES_EN.get(key, ''), s, flags=re.S)
         if n != 1:
             issues.append((name, 'ru-pages', 'не найден блок ru-pages:' + key))
     left = re.findall(r'<!-- ru-pages:([a-z0-9-]+) -->', s)
@@ -548,7 +605,7 @@ def main():
 
     # robots, карта сайта и манифест для lianagini.com
     (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /api/\n\nSitemap: https://lianagini.com/sitemap.xml\n', encoding='utf-8')
-    pages = ['', 'catalogues/', 'oferta.html', 'user-agreement.html', 'privacy-policy.html', 'pd-consent.html', 'ad-consent.html', 'cookie-policy.html', 'requisites.html']
+    pages = ['', 'catalogues/'] + [x[0].strip('/') + '/' for x in EN_SERV + EN_GUIDES] + ['oferta.html', 'user-agreement.html', 'privacy-policy.html', 'pd-consent.html', 'ad-consent.html', 'cookie-policy.html', 'requisites.html']
     urls = ''.join(f'  <url><loc>https://lianagini.com/{p}</loc></url>\n' for p in pages)
     (OUT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
     man = json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))

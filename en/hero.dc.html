@@ -30,7 +30,41 @@
     <div style="font-size:20px;font-weight:700;letter-spacing:2px;white-space:nowrap;flex-shrink:0;">LIANA GINI</div>
     <div style="flex:1;display:flex;justify-content:center;">
       <nav ref="{{ navRef }}" style="display:flex;gap:40px;align-items:center;">
-        <a href="#services" style="font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:{{ ivory }};" style-hover="color:{{ accent }};">Services</a>
+        <div onMouseEnter="{{ servEnter }}" onMouseLeave="{{ menuLeave }}" style="position:relative;">
+          <button type="button" onClick="{{ servClick }}" aria-haspopup="true" aria-expanded="{{ servOpen }}" aria-controls="menu-serv" style="font-family:'Manrope',sans-serif;background:none;border:none;padding:0;margin:0;cursor:pointer;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:{{ servColor }};" style-hover="color:#C99AA5;">Services <span style="font-size:8px;opacity:0.7;margin-left:3px;display:inline-block;transform:rotate({{ servRot }}deg);transition:transform .2s ease;" aria-hidden="true">▼</span></button>
+          <div id="menu-serv" style="position:absolute;top:100%;left:-28px;padding-top:20px;z-index:10;visibility:{{ servVis }};opacity:{{ servOp }};transform:translateY({{ servY }}px);transition:opacity .2s ease, transform .2s ease, visibility .2s;">
+            <div style="background:rgba(14,11,10,0.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px 28px 20px;display:flex;gap:56px;">
+              <div>
+                <div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;margin-bottom:8px;">Services</div>
+                <a href="/china-sourcing-services/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">China sourcing services</a>
+                <a href="/private-label-clothing/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Private label clothing</a>
+                <a href="/lingerie-manufacturer/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Lingerie</a>
+                <a href="/activewear-manufacturer/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Activewear and yoga wear</a>
+                <a href="/swimwear-manufacturer/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Swimwear</a>
+                <a href="/custom-clothing-labels/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Custom clothing labels</a>
+                <a href="/wholesale-clothing-china/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Wholesale and Guangzhou markets</a>
+                <a href="/uk/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">For UK brands</a>
+                <a href="/australia/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">For Australian brands</a>
+                <a href="/about/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">About Liana Gini</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div onMouseEnter="{{ matEnter }}" onMouseLeave="{{ menuLeave }}" style="position:relative;">
+          <button type="button" onClick="{{ matClick }}" aria-haspopup="true" aria-expanded="{{ matOpen }}" aria-controls="menu-mat" style="font-family:'Manrope',sans-serif;background:none;border:none;padding:0;margin:0;cursor:pointer;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:{{ matColor }};" style-hover="color:#C99AA5;">Guides <span style="font-size:8px;opacity:0.7;margin-left:3px;display:inline-block;transform:rotate({{ matRot }}deg);transition:transform .2s ease;" aria-hidden="true">▼</span></button>
+          <div id="menu-mat" style="position:absolute;top:100%;left:-28px;padding-top:20px;z-index:10;visibility:{{ matVis }};opacity:{{ matOp }};transform:translateY({{ matY }}px);transition:opacity .2s ease, transform .2s ease, visibility .2s;">
+            <div style="background:rgba(14,11,10,0.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:24px 28px 20px;display:flex;gap:56px;">
+              <div>
+                <div style="font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;opacity:0.5;margin-bottom:8px;">Guides</div>
+                <a href="/how-to-start-a-clothing-brand/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">How to start a clothing brand</a>
+                <a href="/design-your-own-clothing-line/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Design your own clothing line</a>
+                <a href="/tech-pack/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Tech pack</a>
+                <a href="/tech-pack-examples/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Tech pack examples</a>
+                <a href="/factory-vetting/" style="display:block;font-size:14px;font-weight:500;color:{{ ivory }};padding:7px 0;white-space:nowrap;" style-hover="color:#E8B4B8;">Factory vetting</a>
+              </div>
+            </div>
+          </div>
+        </div>
         <a href="#services" style="font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:{{ ivory }};" style-hover="color:{{ accent }};">How we work</a>
         <a href="#cases" style="font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:{{ ivory }};" style-hover="color:{{ accent }};">Case studies</a>
         <a href="#team" style="font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:{{ ivory }};" style-hover="color:{{ accent }};">About Liana</a>
