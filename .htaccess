@@ -21,6 +21,12 @@
   # Английская версия лежит в /en и доступна только как lianagini.com
   RewriteCond %{THE_REQUEST} ^[A-Z]+\s/en(/|\?|\s)
   RewriteRule ^ - [R=404,L]
+  # 10.12.2026: http -> https для lianagini.com (для .ru это делает панель хостинга)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP:X-Forwarded-Ssl} !on
+  RewriteCond %{HTTP_HOST} ^(www\.)?lianagini\.com$ [NC]
+  RewriteRule ^(.*)$ https://lianagini.com/$1 [R=301,L]
   RewriteCond %{HTTP_HOST} ^www\.lianagini\.com$ [NC]
   RewriteRule ^(.*)$ https://lianagini.com/$1 [R=301,L]
   RewriteCond %{HTTP_HOST} ^www\.lianagini\.ru$ [NC]
@@ -41,3 +47,8 @@
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
+
+# 10.12.2026: старые черновики секций главной не отдаём
+<FilesMatch "^LIANA .*\.dc\.html$">
+  Require all denied
+</FilesMatch>
