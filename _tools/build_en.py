@@ -35,10 +35,10 @@ ATTR = re.compile(r"""([\w:-]+)=("[^"]*"|'[^']*')""")
 JS_STR = re.compile(r"""'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`""", re.S)
 
 # Цены на английской версии (Кристина 09.11.2026)
-# Оплата через Робокассу в рублях (решение Лианы 11.11), поэтому на карточках «≈», а в окне оплаты сумма в рублях.
-PRICES = [('20\u00a0000\u00a0₽', '20,000 RUB (≈ $245)'), ('20&nbsp;000&nbsp;₽', '20,000 RUB (≈ $245)'), ('15&nbsp;000&nbsp;₽', '≈ $185'), ('15 000 ₽', '≈ $185'), ('15 000 ₽', '≈ $185'), ('390 ₽', '≈ $5'), ('390 ₽', '≈ $5'), ('490 ₽', '≈ $6'), ('490 ₽', '≈ $6')]
-PRICE_LABEL = ("product.price.toLocaleString('ru-RU') + ' ₽'", "({390:'390 ₽ (≈ $5)',490:'490 ₽ (≈ $6)',15000:'15 000 ₽ (≈ $185)'})[product.price]")
-MOBILE_LABEL = ('this.state.checkoutProduct.priceLabel :', "(({'≈ $5':'390 ₽ (≈ $5)','≈ $6':'490 ₽ (≈ $6)','≈ $185':'15 000 ₽ (≈ $185)'})[this.state.checkoutProduct.priceLabel] || this.state.checkoutProduct.priceLabel) :")
+# Оплата через Робокассу в рублях (решение Лианы 11.11); на .com только доллары (Кристина 10.12), в окне оплаты приписка про рубли.
+PRICES = [('20\u00a0000\u00a0₽', '$245'), ('20&nbsp;000&nbsp;₽', '$245'), ('15&nbsp;000&nbsp;₽', '$185'), ('15 000 ₽', '$185'), ('15\u00a0000\u00a0₽', '$185'), ('390 ₽', '$5'), ('390\u00a0₽', '$5'), ('490 ₽', '$6'), ('490\u00a0₽', '$6')]
+PRICE_LABEL = ("product.price.toLocaleString('ru-RU') + ' ₽'", "({390:'$5',490:'$6',15000:'$185',20000:'$245'})[product.price]")
+MOBILE_LABEL = ('this.state.checkoutProduct.priceLabel :', 'this.state.checkoutProduct.priceLabel :')
 
 # Фразы, которых нет в таблице в таком виде: разметка делит их иначе.
 EXTRA = {
@@ -89,7 +89,7 @@ FIXES = {
     'Обсудим ваше производство на консультации': 'A consultation on your production',
     # 26.11: фразу о зачёте суммы в заказ Кристина убрала (Лиана уточняет у юриста).
     'Консультация оплачивается заранее: 15 000, 30–60 мин.':
-        'The consultation is paid in advance: 15,000\u00a0RUB (≈\u00a0$185), 30–60\u00a0min.',
+        'The consultation is paid in advance: $185, 30–60\u00a0min.',
     'Как к вам обращаться?': 'What should we call you?',
     'Имя': 'Name',
     'Email для чека': 'Email for the receipt',
@@ -113,14 +113,14 @@ FIXES = {
     'Выберите консультацию': 'Choose a consultation',
     'Уже продаю одежду': 'I already sell clothing',
     'Запускаю первый бренд': 'I am launching my first brand',
-    '30–60 мин · 15 000 ₽': '30–60\u00a0min · 15,000\u00a0RUB (≈\u00a0$185)',
+    '30–60 мин · 15 000 ₽': '30–60\u00a0min · $185',
     'Понимаю, что консультация платная': 'I understand that the consultation is paid',
     'Заполните задачу, телефон, имя, email для чека и отметьте, что консультация платная.':
         'Please fill in your task, phone, name and email for the receipt, and confirm that the consultation is paid.',
-    'ОПЛАТИТЬ ≈ $185 →': 'PAY 15,000 RUB (≈ $185)',
-    'Оплатить ≈ $185 →': 'Pay 15,000 RUB (≈ $185)',
-    'ОПЛАТИТЬ 20 000 ₽ →': 'PAY 20,000 RUB',
-    'Оплатить 20 000 ₽ →': 'Pay 20,000 RUB',
+    'ОПЛАТИТЬ ≈ $185 →': 'PAY $185',
+    'Оплатить ≈ $185 →': 'Pay $185',
+    'ОПЛАТИТЬ 20 000 ₽ →': 'PAY $245',
+    'Оплатить 20 000 ₽ →': 'Pay $245',
     'Консультация: как открыть и вести компанию в Китае': 'Consultation: how to open and run a company in China',
     'Каталоги: лабораторные бриллианты': 'Catalogues: lab-grown diamonds',
     'за направление': 'per category',
@@ -153,7 +153,11 @@ FIXES = {
         'A step-by-step plan for opening a company for your case: the order of actions, a list of documents and answers to all your questions. Further work is agreed individually after the consultation.',
     'Записаться на консультацию →': 'Book a consultation',
     'Открываю компанию в Китае': 'I am opening a company in China',
-    'от 60 мин · 20,000 RUB (≈ $245)': 'from 60\u00a0min · 20,000\u00a0RUB (≈\u00a0$245)',
+    '30–60 мин · $185': '30–60\u00a0min · $185',
+    'от 60 мин · $245': 'from 60\u00a0min · $245',
+    'ОПЛАТИТЬ $185 →': 'PAY $185',
+    'Оплатить $185 →': 'Pay $185',
+    'от 60 мин · 20,000 RUB (≈ $245)': 'from 60\u00a0min · $245',
     'Что планируете: открыть компанию, затамаживать товар, вернуть НДС?': 'What are you planning: opening a company, customs clearance, a VAT refund?',
     'например: открыть компанию и счёт': 'e.g. open a company and a bank account',
     'Каталоги: одежда': 'Catalogues: clothing',
