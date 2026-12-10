@@ -1,45 +1,88 @@
-// Self-contained first-visit cookie notice. Injects its own markup so every
-// page just needs <script src="assets/js/cookie-banner.js" defer></script>.
+// Self-contained cookie notice + consent-gated Yandex Metrika.
+// Every page just needs <script src="/assets/js/cookie-banner.js" defer></script>.
 //
-// Banner copy describes what the site ACTUALLY does right now (necessary
-// storage only — see assets/js/cookie-banner.js's own localStorage use,
-// audited: no analytics/tracking currently loads anywhere on the site).
-// The lawyer-prepared Cookie Policy itself (cookie-policy.html) is NOT
-// touched here — it separately describes technical + analytical cookies as
-// a category the site may use; if/when analytics is actually added, this
-// banner copy should be revisited together with that policy text.
+// lianagini.ru (analytics host): banner asks for consent to Yandex Metrika
+// (counter 114131818). Metrika loads ONLY after «Принять»; «Только необходимые»
+// keeps the site analytics-free. The RKN notification (No. 100515687, 08.12.2026)
+// and the privacy policy cover Metrika.
+// Any other host (lianagini.com, local preview): no analytics at all, the old
+// «necessary storage only» notice.
+//
+// window.lgGoal(name) -> Promise: sends a Metrika goal if consent was given,
+// resolves immediately otherwise (never blocks checkout for long).
 (function () {
-  var STORAGE_KEY = 'lg_cookie_ack_v1';
+  var COUNTER = 114131818;
+  var ANALYTICS = /(^|\.)lianagini\.ru$/.test(location.hostname);
+  var KEY_OLD = 'lg_cookie_ack_v1';      // necessary-only notice (no analytics hosts)
+  var KEY = 'lg_cookie_consent_v2';      // 'all' | 'necessary' (analytics host)
 
-  function alreadyAcknowledged() {
-    try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
-  }
-  function acknowledge() {
-    try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function consent() { return ANALYTICS ? get(KEY) : (get(KEY_OLD) === '1' ? 'necessary' : null); }
+
+  var loaded = false;
+  function loadMetrika() {
+    if (loaded || !ANALYTICS) return;
+    loaded = true;
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    window.ym(COUNTER, 'init', {
+      clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true,
+    });
   }
 
-  function cookiePolicyHref() {
-    // Absolute path: landing pages live in folders (/o-liane-gini/), where a
-    // relative 'cookie-policy.html' would resolve to /o-liane-gini/cookie-policy.html.
-    return '/cookie-policy.html';
-  }
+  // Webvisor must not record what people type into forms (name, phone, email).
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) t.classList.add('ym-disable-keys');
+  }, true);
+
+  window.lgGoal = function (name) {
+    return new Promise(function (resolve) {
+      if (!loaded || typeof window.ym !== 'function') { resolve(); return; }
+      var done = false;
+      var finish = function () { if (!done) { done = true; resolve(); } };
+      setTimeout(finish, 700);
+      try { window.ym(COUNTER, 'reachGoal', name, {}, finish); } catch (e) { finish(); }
+    });
+  };
+
+  // Goal for a paid order, sent once per order (pages can be reloaded).
+  window.lgGoalOnce = function (name, orderId) {
+    var k = 'lg_goal_' + name + '_' + orderId;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+    window.lgGoal(name);
+  };
+
+  // Clicks on any consultation CTA: links to /konsultaciya/ or #booking, cards with data-pick.
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest
+      ? e.target.closest('a[href*="/konsultaciya/"], a[href*="#booking"], [data-pick]') : null;
+    if (el) window.lgGoal('consult_cta');
+  }, true);
 
   // Reports the banner's own rendered height as a CSS custom property, so any
-  // page that cares (currently just mobile.html's app-shell) can reserve that
-  // much space at the bottom while the banner is up, instead of letting the
-  // banner's fixed overlay sit on top of whatever content/CTA happens to be
-  // scrolled to the bottom edge. Inert on any page that doesn't reference the
-  // variable (e.g. desktop) — setting an unused custom property changes
-  // nothing there.
+  // page that cares (mobile.html's app-shell) can reserve that much space at the
+  // bottom while the banner is up. Inert on pages that don't use the variable.
   function setSafeBottom(px) {
     document.documentElement.style.setProperty('--lg-cookie-safe-bottom', px + 'px');
   }
-  function syncSafeBottom(el) {
-    setSafeBottom(el ? el.offsetHeight : 0);
+
+  function link(href, text) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    return a;
   }
 
   function mount() {
-    if (alreadyAcknowledged()) return;
+    if (consent() === 'all') loadMetrika();
+    if (consent()) return;
     if (document.getElementById('lg-cookie-banner')) return;
 
     var style = document.createElement('style');
@@ -51,9 +94,11 @@
       'box-shadow:0 -2px 24px rgba(0,0,0,0.2);}' +
       '#lg-cookie-banner p{margin:0;font-size:12px;line-height:1.5;max-width:560px;opacity:0.85;}' +
       '#lg-cookie-banner a{color:#F2EFE8;text-decoration:underline;}' +
+      '#lg-cookie-banner .lg-cb-btns{display:flex;gap:10px;flex-wrap:wrap;}' +
       '#lg-cookie-banner button{flex-shrink:0;font-family:inherit;border:none;cursor:pointer;' +
       'background:#541F2B;color:#F2EFE8;font-size:12px;font-weight:700;letter-spacing:0.5px;' +
       'text-transform:uppercase;padding:11px 20px;}' +
+      '#lg-cookie-banner button.lg-cb-alt{background:transparent;box-shadow:inset 0 0 0 1px rgba(242,239,232,0.45);}' +
       '#lg-cookie-banner button:hover{background:#8C4457;}' +
       '#lg-cookie-banner button:focus-visible{outline:2px solid #F2EFE8;outline-offset:2px;}';
     document.head.appendChild(style);
@@ -64,31 +109,44 @@
     el.setAttribute('aria-label', 'Cookie notice');
 
     var p = document.createElement('p');
-    p.textContent = 'We use cookies and local storage to keep the site working properly. See our ';
-    var a = document.createElement('a');
-    a.href = cookiePolicyHref();
-    a.textContent = 'Cookie Policy';
-    p.appendChild(a);
-    p.appendChild(document.createTextNode('.'));
-
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = 'Accept';
-    var onResize = function () { syncSafeBottom(el); };
-    btn.addEventListener('click', function () {
-      acknowledge();
+    var btns = document.createElement('div');
+    btns.className = 'lg-cb-btns';
+    var onResize = function () { setSafeBottom(el.offsetHeight); };
+    var close = function () {
       el.remove();
       window.removeEventListener('resize', onResize);
-      setSafeBottom(0); // no permanent reserved space once dismissed
-    });
+      setSafeBottom(0);
+    };
+    var button = function (text, cls, onClick) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      if (cls) b.className = cls;
+      b.addEventListener('click', function () { onClick(); close(); });
+      btns.appendChild(b);
+    };
+
+    if (ANALYTICS) {
+      p.appendChild(document.createTextNode('We use cookies needed for the site to work and, with your consent, Yandex Metrica to understand how visitors use the site. See our '));
+      p.appendChild(link('/cookie-policy.html', 'Cookie Policy'));
+      p.appendChild(document.createTextNode(' and '));
+      p.appendChild(link('/privacy-policy.html', 'Privacy Policy'));
+      p.appendChild(document.createTextNode('.'));
+      button('Accept', '', function () { set(KEY, 'all'); loadMetrika(); });
+      button('Necessary only', 'lg-cb-alt', function () { set(KEY, 'necessary'); });
+    } else {
+      p.appendChild(document.createTextNode('We use cookies and local storage to keep the site working properly. See our '));
+      p.appendChild(link('/cookie-policy.html', 'Cookie Policy'));
+      p.appendChild(document.createTextNode('.'));
+      button('Accept', '', function () { set(KEY_OLD, '1'); });
+    }
 
     el.appendChild(p);
-    el.appendChild(btn);
+    el.appendChild(btns);
     document.body.appendChild(el);
 
-    // Measure after layout (banner text can wrap differently per viewport),
-    // and keep it in sync across resizes/orientation changes while it's up.
-    requestAnimationFrame(function () { syncSafeBottom(el); });
+    // Measure after layout (text wraps differently per viewport) and keep in sync.
+    requestAnimationFrame(onResize);
     window.addEventListener('resize', onResize);
   }
 

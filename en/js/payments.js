@@ -44,6 +44,8 @@ export async function startCheckout(productId, extra = {}) {
     });
     const data = await r.json();
     if (!r.ok || !data.checkoutUrl) return { state: STATES.ERROR, product };
+    // Metrika goal before leaving for Robokassa (no-op without consent or on .com).
+    if (window.lgGoal) await window.lgGoal(product.kind === 'service' ? 'pay_start_consult' : 'guide_pay_start');
     return { state: STATES.PENDING, product, checkoutUrl: data.checkoutUrl, orderId: data.orderId };
   } catch (e) {
     return { state: STATES.ERROR, product };

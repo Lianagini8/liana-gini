@@ -298,3 +298,12 @@ function page(string $title, string $body, int $code = 200, string $head = ''): 
     . '<a class="logo" href="' . (lang() === 'en' ? site_url() . '/' : '/') . '">LIANA GINI</a><h1>' . h($title) . '</h1>' . $body . '</div></body></html>';
   exit;
 }
+
+// Цель Метрики на служебной странице после оплаты: баннер cookie решает, загружена ли Метрика
+// (только lianagini.ru и только с согласия); одна цель на заказ.
+function goal_head(string $goal, $orderId): string {
+  if (lang() === 'en') return '';
+  return '<script src="/assets/js/cookie-banner.js?v=3" defer></script>'
+    . '<script>document.addEventListener("DOMContentLoaded",function(){window.lgGoalOnce&&window.lgGoalOnce('
+    . json_encode($goal) . ',' . json_encode((string)$orderId) . ')});</script>';
+}

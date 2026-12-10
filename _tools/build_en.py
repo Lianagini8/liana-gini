@@ -58,6 +58,11 @@ EXTRA = {
     'разработка и производство одежды, обуви и аксессуаров в китае: от идеи и образца до контроля готовой партии': 'We develop and manufacture clothing, footwear and accessories in China, from idea and sample to quality control of the finished order',
     'востоковед, магистр делового администрирования. переговорная экспертиза, многолетний опыт работы с производством в китае': 'Asian studies graduate, MBA. Skilled negotiator with years of hands-on experience with manufacturing in China',
     'мы используем файлы cookie и локальное хранилище для корректной работы сайта. подробнее — в': 'We use cookies and local storage to keep the site working properly. See our ',  # пробел перед ссылкой
+    # баннер с Метрикой показывается только на lianagini.ru; переводы нужны, чтобы сборка .com проходила
+    'мы используем cookie, необходимые для работы сайта, а с вашего согласия также сервис яндекс метрика, чтобы понимать, как посетители пользуются сайтом. подробнее в': 'We use cookies needed for the site to work and, with your consent, Yandex Metrica to understand how visitors use the site. See our ',
+    'и': ' and ',
+    'политике обработки персональных данных': 'Privacy Policy',
+    'только необходимые': 'Necessary only',
 }
 
 # Строки, где финальный текст Кати (12.11) расходится с русским сайтом. Перевод должен совпадать с русским.
